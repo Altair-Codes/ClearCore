@@ -1,0 +1,63 @@
+[
+  {
+    "id": "windows_user_temp",
+    "name": "用户临时文件目录",
+    "platform": "windows",
+    "category": "tempFiles",
+    "paths": [
+      "${TEMP}",
+      "${LOCALAPPDATA}\\Temp"
+    ],
+    "riskLevel": "L1",
+    "defaultSelected": true,
+    "recursive": true,
+    "followSymlinks": false,
+    "minAgeDays": 2,
+    "requiresAdmin": false,
+    "requiresAppClosed": false,
+    "protectedPaths": [],
+    "cleanupMethod": "quarantine",
+    "description": "超过 2 天未访问的用户临时目录残留文件"
+  },
+  {
+    "id": "windows_crash_dumps",
+    "name": "应用崩溃转储与 WER 报告",
+    "platform": "windows",
+    "category": "crashReports",
+    "paths": [
+      "${LOCALAPPDATA}\\CrashDumps",
+      "${LOCALAPPDATA}\\Microsoft\\Windows\\WER"
+    ],
+    "riskLevel": "L1",
+    "defaultSelected": true,
+    "recursive": true,
+    "followSymlinks": false,
+    "minAgeDays": 7,
+    "requiresAdmin": false,
+    "requiresAppClosed": false,
+    "protectedPaths": [],
+    "cleanupMethod": "quarantine",
+    "description": "历史 Windows 错误报告与用户态崩溃转储"
+  },
+  {
+    "id": "windows_browser_caches",
+    "name": "浏览器缓存（Chrome / Edge / Firefox）",
+    "platform": "windows",
+    "category": "browserCache",
+    "paths": [
+      "${LOCALAPPDATA}\\Google\\Chrome\\User Data\\Default\\Cache",
+      "${LOCALAPPDATA}\\Microsoft\\Edge\\User Data\\Default\\Cache",
+      "${LOCALAPPDATA}\\Mozilla\\Firefox\\Profiles"
+    ],
+    "riskLevel": "L2",
+    "defaultSelected": false,
+    "recursive": true,
+    "followSymlinks": false,
+    "minAgeDays": 1,
+    "requiresAdmin": false,
+    "requiresAppClosed": true,
+    "protectedPaths": [],
+    "cleanupMethod": "quarantine",
+    "description": "浏览器磁盘缓存，建议关闭对应浏览器后清理"
+  }
+]

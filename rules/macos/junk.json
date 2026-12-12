@@ -1,0 +1,86 @@
+[
+  {
+    "id": "macos_user_caches",
+    "name": "用户应用缓存",
+    "platform": "macos",
+    "category": "systemCache",
+    "paths": [
+      "${HOME}/Library/Caches"
+    ],
+    "riskLevel": "L1",
+    "defaultSelected": true,
+    "recursive": true,
+    "followSymlinks": false,
+    "minAgeDays": 3,
+    "requiresAdmin": false,
+    "requiresAppClosed": false,
+    "protectedPaths": [
+      "${HOME}/Library/Caches/CloudKit",
+      "${HOME}/Library/Caches/com.apple.Safari/WebKitCache",
+      "${HOME}/Library/Caches/com.apple.bird"
+    ],
+    "cleanupMethod": "quarantine",
+    "description": "Apple 规范定义的可丢弃应用缓存目录，已排除 CloudKit 与同步关键目录"
+  },
+  {
+    "id": "macos_user_logs",
+    "name": "用户历史运行日志",
+    "platform": "macos",
+    "category": "userLogs",
+    "paths": [
+      "${HOME}/Library/Logs"
+    ],
+    "riskLevel": "L1",
+    "defaultSelected": true,
+    "recursive": true,
+    "followSymlinks": false,
+    "minAgeDays": 7,
+    "requiresAdmin": false,
+    "requiresAppClosed": false,
+    "protectedPaths": [
+      "${HOME}/Library/Logs/DiagnosticReports"
+    ],
+    "cleanupMethod": "quarantine",
+    "description": "7 天前的历史文本运行日志，保留近一周便于排障"
+  },
+  {
+    "id": "macos_diagnostic_reports",
+    "name": "崩溃诊断报告",
+    "platform": "macos",
+    "category": "crashReports",
+    "paths": [
+      "${HOME}/Library/Logs/DiagnosticReports"
+    ],
+    "riskLevel": "L1",
+    "defaultSelected": true,
+    "recursive": true,
+    "followSymlinks": false,
+    "minAgeDays": 7,
+    "requiresAdmin": false,
+    "requiresAppClosed": false,
+    "protectedPaths": [],
+    "cleanupMethod": "quarantine",
+    "description": "超过 7 天的应用崩溃堆栈与挂起诊断报告"
+  },
+  {
+    "id": "macos_browser_caches",
+    "name": "浏览器缓存（Chrome / Edge / Firefox）",
+    "platform": "macos",
+    "category": "browserCache",
+    "paths": [
+      "${HOME}/Library/Caches/Google/Chrome",
+      "${HOME}/Library/Caches/Microsoft Edge",
+      "${HOME}/Library/Caches/Firefox/Profiles"
+    ],
+    "riskLevel": "L2",
+    "defaultSelected": false,
+    "recursive": true,
+    "followSymlinks": false,
+    "minAgeDays": 1,
+    "requiresAdmin": false,
+    "requiresAppClosed": true,
+    "protectedPaths": [],
+    "cleanupMethod": "quarantine",
+    "description": "浏览器离线资源与字节码缓存，清理前建议退出对应浏览器"
+  }
+]
