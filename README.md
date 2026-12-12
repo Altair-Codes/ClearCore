@@ -34,10 +34,28 @@ pnpm tauri dev   # 启动完整 Tauri 2 原生桌面窗口
 pnpm tauri build # 打包原生发行版
 ```
 
+## 自动打包发布与应用内热更新
+
+仓库配置了 [.github/workflows/release.yml](.github/workflows/release.yml) 多平台构建流水线。推送 `v*` 标签后将自动构建并发布以下资产到 GitHub Releases：
+
+- **macOS (Apple Silicon & Intel)**：`.dmg`、`.app.tar.gz`（含 `.sig`）、`.zip`
+- **Windows (x64)**：`.exe`（NSIS 安装包及 `.sig`）、`.msi`（WiX 安装包及 `.sig`）、`.zip`（便携包）
+- **热更新清单**：`latest.json`（Ed25519 签名校验）
+
+发布新版本热更新流程：
+
+1. 同步更新 `package.json`、`src-tauri/tauri.conf.json`、`src-tauri/Cargo.toml` 中的版本号（例如 `0.1.1`）。
+2. 提交变更并推送标签：
+   ```bash
+   git tag v0.1.1 && git push origin v0.1.1
+   ```
+3. 已安装的 ClearCore 客户端启动时或在「设置 → 版本与热更新」中点击「检查更新」，即可自动校验签名并完成在线热更新。
+
 ## 目录结构
 
 ```text
 ClearCore/
+├── .github/workflows/     # GitHub Actions 多平台打包与发布工作流
 ├── DESIGN.md              # OKLCH 设计系统规范
 ├── docs/ipc-contract.md   # Tauri IPC 命令、事件与安全不变量契约
 ├── rules/                 # 分平台 JSON 清理规则配置

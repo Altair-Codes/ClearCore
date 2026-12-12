@@ -349,6 +349,7 @@ class MockBackendAdapter {
     concurrencyMode: 'auto',
     quarantineRetentionDays: 14,
     includeHiddenTemp: false,
+    autoCheckUpdates: true,
   }
   private permissions: PermissionStatus = {
     platform: 'macos',

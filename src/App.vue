@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted } from 'vue'
 import AppShell from '@/layouts/AppShell.vue'
 import { useAppStore } from '@/stores/useAppStore'
 import { useHistoryStore } from '@/stores/useHistoryStore'
+import { useUpdaterStore } from '@/stores/useUpdaterStore'
 import SmartScanView from '@/views/smart-scan/SmartScanView.vue'
 import JunkCleanerView from '@/views/junk-cleaner/JunkCleanerView.vue'
 import HistoryView from '@/views/history/HistoryView.vue'
@@ -11,6 +12,7 @@ import ModulePlaceholderView from '@/views/roadmap/ModulePlaceholderView.vue'
 
 const appStore = useAppStore()
 const historyStore = useHistoryStore()
+const updaterStore = useUpdaterStore()
 
 function isTypingOrDialogTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false
@@ -36,6 +38,9 @@ function handleGlobalKeydown(e: KeyboardEvent) {
 onMounted(async () => {
   window.addEventListener('keydown', handleGlobalKeydown)
   await Promise.all([appStore.bootstrap(), historyStore.refreshAll()])
+  if (appStore.runtimeMode === 'tauri' && appStore.settings.autoCheckUpdates) {
+    void updaterStore.checkForUpdates(true)
+  }
 })
 
 onBeforeUnmount(() => {

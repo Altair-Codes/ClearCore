@@ -210,6 +210,7 @@ export interface AppSettings {
   concurrencyMode: 'auto' | 'low' | 'balanced'
   quarantineRetentionDays: number
   includeHiddenTemp: boolean
+  autoCheckUpdates: boolean
 }
 
 export interface PlatformInfo {

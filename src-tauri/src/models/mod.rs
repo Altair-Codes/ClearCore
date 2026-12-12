@@ -289,6 +289,10 @@ pub struct PermissionStatus {
     pub message: String,
 }
 
+fn default_true() -> bool {
+    true
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AppSettings {
@@ -297,6 +301,8 @@ pub struct AppSettings {
     pub concurrency_mode: String,
     pub quarantine_retention_days: u64,
     pub include_hidden_temp: bool,
+    #[serde(default = "default_true")]
+    pub auto_check_updates: bool,
 }
 
 impl Default for AppSettings {
@@ -307,6 +313,7 @@ impl Default for AppSettings {
             concurrency_mode: "auto".to_string(),
             quarantine_retention_days: 14,
             include_hidden_temp: false,
+            auto_check_updates: true,
         }
     }
 }

@@ -5,6 +5,7 @@ import { getCurrentWindow } from '@tauri-apps/api/window'
 import {
   Activity,
   ArchiveRestore,
+  ArrowDownToLine,
   Code2,
   Cpu,
   HardDrive,
@@ -34,6 +35,7 @@ import { isTauriRuntime } from '@/services/backend'
 import { useAppStore } from '@/stores/useAppStore'
 import { useHistoryStore } from '@/stores/useHistoryStore'
 import { useScannerStore } from '@/stores/useScannerStore'
+import { useUpdaterStore } from '@/stores/useUpdaterStore'
 import type { LocaleCode, NavModuleId } from '@/types/ipc'
 import { formatBytes } from '@/utils/format'
 
@@ -49,6 +51,7 @@ interface NavGroup {
 const appStore = useAppStore()
 const scannerStore = useScannerStore()
 const historyStore = useHistoryStore()
+const updaterStore = useUpdaterStore()
 const { t } = useI18n()
 
 const navGroups = computed<NavGroup[]>(() => [
@@ -192,8 +195,23 @@ const showFdaWarning = computed(
         </kbd>
       </button>
 
-      <!-- Right: Disk pill + Theme + Locale + Windows Controls -->
+      <!-- Right: Update pill + Disk pill + Theme + Locale + Windows Controls -->
       <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          v-if="updaterStore.status === 'available' && updaterStore.availableVersion"
+          type="button"
+          class="pressable inline-flex h-7 items-center gap-1.5 rounded-[var(--radius-sm)] border px-2.5 text-[12px] font-medium cursor-pointer"
+          style="
+            background-color: var(--brand-soft-bg);
+            border-color: var(--brand-soft-border);
+            color: var(--brand-text);
+          "
+          @click="appStore.navigateTo('settings')"
+        >
+          <ArrowDownToLine :size="13" :stroke-width="1.8" aria-hidden="true" />
+          <span class="tabular-nums">{{ t('updater.availablePill', { version: updaterStore.availableVersion }) }}</span>
+        </button>
+
         <div
           class="hidden items-center gap-1.5 rounded-[var(--radius-sm)] border px-2.5 py-1 text-[12px] sm:inline-flex"
           style="

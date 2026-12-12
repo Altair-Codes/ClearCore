@@ -70,6 +70,7 @@ export const useAppStore = defineStore('app', () => {
     concurrencyMode: 'auto',
     quarantineRetentionDays: 14,
     includeHiddenTemp: false,
+    autoCheckUpdates: true,
   })
 
   let snackbarTimer: ReturnType<typeof setTimeout> | null = null
